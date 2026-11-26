@@ -20,20 +20,24 @@ public class UpgradeManager : MonoBehaviour
     }
     public void LevelUp(int index)
     {
-        if (_uiUpgradeButtons == null || index < 0 || index >= _uiUpgradeButtons.Length)
+        if (_uiUpgradeButtons == null || index < 0 || index >= _uiUpgradeButtons.Length || _uiUpgradeButtons[index] == null)
         {
             Debug.LogWarning("[UpgradeManager] 유효하지 않은 인덱스입니다.");
             return;
         }
         _uiUpgradeButtons[index].OnClickUpgrade();
-        RefreshUI();
     }
     // UI 갱신
     private void RefreshUI()
     {
+        if (_uiUpgradeButtons == null) return;
+
         foreach (UI_UpgradeButton uiUpgrade in _uiUpgradeButtons)
         {
-            uiUpgrade.UpdateUI();
+            if (uiUpgrade != null)
+            {
+                uiUpgrade.UpdateUI();
+            }
         }
     }
 }

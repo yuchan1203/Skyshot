@@ -10,6 +10,11 @@ public class ScoreUI : MonoBehaviour
     private float _playTime;
     private Player _player;
     private PlayerAttack _playerAttack;
+    private int _lastDisplayedTime = -1;
+    private int _lastDisplayedBombCount = -1;
+    private int _lastDisplayedCoinCount = -1;
+    private int _bombCount;
+    private int _coinCount;
     private void Awake()
     {
         if (_instance != null && _instance != this)
@@ -35,19 +40,30 @@ public class ScoreUI : MonoBehaviour
     }
     private void UpdateUI()
     {
-        if (_timeText != null)
+        if (_playerAttack != null)
         {
-            _timeText.text = $"시간: {(int)_playTime}s";
+            _bombCount = _playerAttack.Bomb;
         }
-        if (_bombText != null)
+        if (_player != null)
         {
-            int bombCount = _playerAttack != null ? _playerAttack.Bomb : 0;
-            _bombText.text = $"폭탄: {bombCount}개";
+            _coinCount = _player.Coin;
         }
-        if (_coinText != null)
+
+        int elapsedSeconds = (int)_playTime;
+        if (_timeText != null && elapsedSeconds != _lastDisplayedTime)
         {
-            int coinCount = _player != null ? _player.Coin : 0;
-            _coinText.text = $"코인: {coinCount}개";
+            _timeText.text = $"시간: {elapsedSeconds}s";
+            _lastDisplayedTime = elapsedSeconds;
+        }
+        if (_bombText != null && _bombCount != _lastDisplayedBombCount)
+        {
+            _bombText.text = $"폭탄: {_bombCount}개";
+            _lastDisplayedBombCount = _bombCount;
+        }
+        if (_coinText != null && _coinCount != _lastDisplayedCoinCount)
+        {
+            _coinText.text = $"코인: {_coinCount}개";
+            _lastDisplayedCoinCount = _coinCount;
         }
     }
 }

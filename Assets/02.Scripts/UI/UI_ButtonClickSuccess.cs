@@ -26,7 +26,9 @@ public class UI_ButtonClickSuccess : MonoBehaviour
             return;
         }
         float time = _elapsedTime / BumpDuration;
-        float curveValue = _bumpCurve.Evaluate(time);
+        float curveValue = (_bumpCurve != null && _bumpCurve.length > 0)
+            ? _bumpCurve.Evaluate(time)
+            : Mathf.Sin(time * Mathf.PI);
         transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one * BumpScale, curveValue);
     }
 }

@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 public class ScoreManager : MonoBehaviour
 {
+    private const string BestScoreKey = "Skyshot.BestScore";
     public static ScoreManager Instance { get; private set; }
     [SerializeField] private TextMeshProUGUI _bestScoreTextUI;
     [SerializeField] private TextMeshProUGUI _currentScoreTextUI;
@@ -16,6 +17,8 @@ public class ScoreManager : MonoBehaviour
             return;
         }
         Instance = this;
+        _bestScore = PlayerPrefs.GetInt(BestScoreKey, 0);
+        UpdateUI();
     }
     public void AddScore(int score)
     {
@@ -23,13 +26,14 @@ public class ScoreManager : MonoBehaviour
         if (_currentScore > _bestScore)
         {
             _bestScore = _currentScore;
+            PlayerPrefs.SetInt(BestScoreKey, _bestScore);
+            PlayerPrefs.Save();
         }
         UpdateUI();
     }
     public void AddKillScore()
     {
-        _currentScore += _scorePerKill;
-        UpdateUI();
+        AddScore(_scorePerKill);
     }
     private void UpdateUI()
     {

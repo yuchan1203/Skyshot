@@ -1,10 +1,10 @@
 using UnityEngine;
+using System.Collections;
 // 버튼 클릭 실패 시 좌우로 흔들리는 효과를 부여하는 스크립트
 public class UI_ButtonClickFail : MonoBehaviour
 {
     [SerializeField] private AnimationCurve _shakeCurve;
-    private bool _isShaking = false;
-    private float _elapsedTime = 0;
+    private Coroutine _shakeCoroutine;
     private Vector3 _initialPosition;
 
     private const float ShakeDuration = 0.2f;
@@ -18,29 +18,36 @@ public class UI_ButtonClickFail : MonoBehaviour
     // 외부 스크립트에서 클릭 실패 시 1회 호출
     public void PlayFailAnimation()
     {
-        _isShaking = true;
-        _elapsedTime = 0;
-        _initialPosition = transform.localPosition;
+        if (_shakeCoroutine != null)
+        {
+            StopCoroutine(_shakeCoroutine);
+            _shakeCoroutine = null;
+            transform.localPosition = _initialPosition;
+        }
+        else
+        {
+            // 레이아웃 그룹이 위치를 확정한 뒤의 정지 상태 위치를 기준으로 삼는다.
+            _initialPosition = transform.localPosition;
+        }
+        _shakeCoroutine = StartCoroutine(ShakeRoutine());
     }
 
-    private void Update()
+    private IEnumerator ShakeRoutine()
     {
-        if (!_isShaking) return;
-
-        _elapsedTime += Time.deltaTime;
-
-        if (_elapsedTime > ShakeDuration)
+        float elapsedTime = 0f;
+        while (elapsedTime < ShakeDuration)
         {
-            transform.localPosition = _initialPosition;
-            _isShaking = false;
-            return;
+            elapsedTime += Time.deltaTime;
+            float time = Mathf.Clamp01(elapsedTime / ShakeDuration);
+            float curveValue = (_shakeCurve != null && _shakeCurve.length > 0)
+                ? _shakeCurve.Evaluate(time)
+                : Mathf.Sin(time * Mathf.PI * 8f);
+
+            transform.localPosition = _initialPosition + new Vector3(curveValue * ShakeMagnitude, 0, 0);
+            yield return null;
         }
 
-        float time = _elapsedTime / ShakeDuration;
-        float curveValue = (_shakeCurve != null && _shakeCurve.length > 0)
-            ? _shakeCurve.Evaluate(time)
-            : Mathf.Sin(time * Mathf.PI * 8f);
-
-        transform.localPosition = _initialPosition + new Vector3(curveValue * ShakeMagnitude, 0, 0);
+        transform.localPosition = _initialPosition;
+        _shakeCoroutine = null;
     }
 }

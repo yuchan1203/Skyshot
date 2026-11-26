@@ -4,42 +4,59 @@ public class UI_AutoButton : MonoBehaviour
 {
     [SerializeField] private Sprite _onSprite;
     [SerializeField] private Sprite _offSprite;
-    private bool _autoMode = false;
     private Image _myImage;
-    private Player _player;
     private PlayerAttack _playerAttack;
-    private PlayerMove _playerMove;
-    private PlayerAutoMove _playerAutoMove;
-    private void Start()
+    private void Awake()
     {
         _myImage = GetComponent<Image>();
-        _autoMode = false;
+    }
+    private void OnEnable()
+    {
+        RefreshPlayerReference();
+        RefreshSprite();
+    }
+    private void OnDisable()
+    {
+        if (_playerAttack != null)
+        {
+            _playerAttack.AutoModeChanged -= HandleAutoModeChanged;
+            _playerAttack = null;
+        }
     }
     public void AutoToggle()
     {
-        _autoMode = !_autoMode;
-        RefreshPlayerReferences();
-        ApplyAutoMode();
+        RefreshPlayerReference();
+        if (_playerAttack == null) return;
+
+        _playerAttack.ToggleAuto();
         AudioManager.Instance?.PlayUIButtonClicked();
     }
-    private void RefreshPlayerReferences()
+    private void RefreshPlayerReference()
     {
-        _player = FindFirstObjectByType<Player>();
-        _playerAttack = null;
-        _playerMove = null;
-        _playerAutoMove = null;
-        if (_player != null && _player.gameObject != null)
+        Player player = FindFirstObjectByType<Player>();
+        PlayerAttack playerAttack = player != null ? player.GetComponent<PlayerAttack>() : null;
+        if (_playerAttack == playerAttack) return;
+
+        if (_playerAttack != null)
         {
-            _playerAttack = _player.GetComponent<PlayerAttack>();
-            _playerMove = _player.GetComponent<PlayerMove>();
-            _playerAutoMove = _player.GetComponent<PlayerAutoMove>();
+            _playerAttack.AutoModeChanged -= HandleAutoModeChanged;
         }
+        _playerAttack = playerAttack;
+        if (_playerAttack != null && isActiveAndEnabled)
+        {
+            _playerAttack.AutoModeChanged += HandleAutoModeChanged;
+        }
+        RefreshSprite();
     }
-    private void ApplyAutoMode()
+    private void HandleAutoModeChanged(bool autoMode)
     {
-        if (_playerAttack != null) _playerAttack.SetAuto(_autoMode);
-        if (_playerMove != null) _playerMove.enabled = !_autoMode;
-        if (_playerAutoMove != null) _playerAutoMove.enabled = _autoMode;
-        if (_myImage != null) _myImage.sprite = _autoMode ? _onSprite : _offSprite;
+        if (_myImage != null) _myImage.sprite = autoMode ? _onSprite : _offSprite;
+    }
+    private void RefreshSprite()
+    {
+        if (_myImage != null)
+        {
+            _myImage.sprite = _playerAttack != null && _playerAttack.AutoFireMode ? _onSprite : _offSprite;
+        }
     }
 }
