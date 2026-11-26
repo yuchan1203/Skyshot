@@ -1,13 +1,16 @@
 using UnityEngine;
 // 키보드 입력에 따라서 플레이어 이동을 처리하는 스크립트
+[RequireComponent(typeof(PlayerInputReader))]
 public class PlayerMove : MonoBehaviour
 {
     private Animator _animator;
     private PlayerSpeedControl _playerSpeedControl;
+    private PlayerInputReader _inputReader;
     [SerializeField] private TrailRenderer _trailRenderer;
     private void Awake()
     {
         _animator = GetComponent<Animator>();
+        _inputReader = GetComponent<PlayerInputReader>();
     }
     private void Start()
     {
@@ -19,8 +22,8 @@ public class PlayerMove : MonoBehaviour
     }
     private void Move()
     {
-        var h = SimpleInput.GetAxisRaw("Horizontal");
-        var v = SimpleInput.GetAxisRaw("Vertical");
+        var h = _inputReader != null ? _inputReader.Move.x : 0f;
+        var v = _inputReader != null ? _inputReader.Move.y : 0f;
         if (v < 0)
         {
             _trailRenderer.emitting = false;

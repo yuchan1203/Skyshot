@@ -1,7 +1,9 @@
 using UnityEngine;
-// 스페이스바를 누를 때마다 총알을 생성해서 발사시키는 스크립트 
+// 공격 입력(스페이스바, 공격 버튼)을 누르고 있는 동안 쿨다운마다 총알을 생성해서 발사시키는 스크립트 
+[RequireComponent(typeof(PlayerInputReader))]
 public class PlayerAttack : MonoBehaviour
 {
+    private PlayerInputReader _inputReader;
     [SerializeField] private GameObject[] _bulletPrefabs;
     //[SerializeField] private Transform[] _firePoints;
     //[SerializeField] private GameObject _bombPrefab;
@@ -14,6 +16,11 @@ public class PlayerAttack : MonoBehaviour
     private bool _isAutoMode = false;
     private int _bomb = 0;
     public int Bomb => _bomb;
+
+    private void Awake()
+    {
+        _inputReader = GetComponent<PlayerInputReader>();
+    }
 
     [SerializeField] private float _bulletDamageUP = 0f;
     public float BulletDamageUP => _bulletDamageUP;
@@ -92,19 +99,19 @@ public class PlayerAttack : MonoBehaviour
             {
                 Fire();
             }
-            else if (SimpleInput.GetButton("Attack") || Input.GetKeyDown(KeyCode.Space))
+            else if (_inputReader != null && _inputReader.IsAttackHeld)
             {
                 Fire();
             }
         }
-        if (Input.GetKeyDown(KeyCode.B) && _bomb > 0)
+        if (_inputReader != null && _inputReader.WasBombPressedThisFrame && _bomb > 0)
         {
             UseBomb();
         }
     }
     private void Check1Num()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (_inputReader != null && _inputReader.WasToggleAutoPressedThisFrame)
         {
             _isAutoMode = !_isAutoMode;
         }
