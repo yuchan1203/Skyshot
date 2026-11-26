@@ -1,14 +1,12 @@
 using UnityEngine;
+
 // 플레이어 이동을 제한하는 스크립트 
 public class PlayerBoundary : MonoBehaviour
 {
     [SerializeField] private float _wrapBoundaryX;
     [SerializeField] private float _maxPositionY;
     [SerializeField] private float _minPositionY;
-    private void Start()
-    {
-        transform.position = new Vector3(0f, -4f, 0f);
-    }
+
     private void Update()
     {
         var pos = transform.position;
