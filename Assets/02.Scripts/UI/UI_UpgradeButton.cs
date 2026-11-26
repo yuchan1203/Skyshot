@@ -238,7 +238,7 @@ public class UI_UpgradeButton : MonoBehaviour
 
         bool hasRequiredReferences = HasRequiredReferences(hasPlayer);
         bool isMaxed = IsUpgradeMaxed(isDamageMaxed, isFireRateMaxed, isSpeedMaxed);
-        bool hasInsufficientCoins = hasPlayer && coinCount < _coinCost;
+        bool hasInsufficientCoins = !isMaxed && hasPlayer && coinCount < _coinCost;
 
         UpdateTitle();
         UpdateValue(hasPlayerAttack, hasPlayerSpeedControl, damageBonus, coolDownTime, playerSpeed, isMaxed);
@@ -298,7 +298,7 @@ public class UI_UpgradeButton : MonoBehaviour
                 break;
             case UpgradeType.AttackSpeed:
                 _valueText.text = hasPlayerAttack
-                    ? $"{coolDownTime:F2}s -> {Mathf.Max(0f, coolDownTime - AttackSpeedStep):F2}s"
+                    ? $"{coolDownTime:F2}s -> {Mathf.Max(PlayerAttack.MinCoolDown, coolDownTime - AttackSpeedStep):F2}s"
                     : "—";
                 break;
             case UpgradeType.MoveSpeed:

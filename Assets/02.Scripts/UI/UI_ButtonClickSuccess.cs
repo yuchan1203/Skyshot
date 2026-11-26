@@ -15,6 +15,12 @@ public class UI_ButtonClickSuccess : MonoBehaviour
         _isBumping = true;
         _elapsedTime = 0;
     }
+    private void OnDisable()
+    {
+        // 연출 도중 비활성화되어도 크기가 커진 채 남지 않게 한다.
+        _isBumping = false;
+        transform.localScale = Vector3.one;
+    }
     private void Update()
     {
         if (!_isBumping) return;
@@ -29,6 +35,6 @@ public class UI_ButtonClickSuccess : MonoBehaviour
         float curveValue = (_bumpCurve != null && _bumpCurve.length > 0)
             ? _bumpCurve.Evaluate(time)
             : Mathf.Sin(time * Mathf.PI);
-        transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one * BumpScale, curveValue);
+        transform.localScale = Vector3.Lerp(Vector3.one, Vector3.one * BumpScale, curveValue);
     }
 }

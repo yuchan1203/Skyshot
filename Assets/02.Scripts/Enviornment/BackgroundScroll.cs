@@ -17,6 +17,11 @@ public class BackgroundScroll : MonoBehaviour
         }
         _material = renderer.material;
     }
+    private void OnDestroy()
+    {
+        // renderer.material이 만든 런타임 머티리얼 인스턴스를 정리한다.
+        if (_material != null) Destroy(_material);
+    }
     private void Update()
     {
         _offsetY += _scrollSpeed * Time.deltaTime;

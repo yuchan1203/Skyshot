@@ -15,6 +15,17 @@ public class UI_ButtonClickFail : MonoBehaviour
         _initialPosition = transform.localPosition;
     }
 
+    private void OnDisable()
+    {
+        // 흔들리는 도중 비활성화되면 코루틴이 중단되므로 위치를 기준 위치로 되돌리고 상태를 정리한다.
+        if (_shakeCoroutine != null)
+        {
+            StopCoroutine(_shakeCoroutine);
+            _shakeCoroutine = null;
+            transform.localPosition = _initialPosition;
+        }
+    }
+
     // 외부 스크립트에서 클릭 실패 시 1회 호출
     public void PlayFailAnimation()
     {

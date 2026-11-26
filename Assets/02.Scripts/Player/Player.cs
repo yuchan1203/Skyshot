@@ -49,6 +49,8 @@ public class Player : MonoBehaviour
 
     public void Heal(int healAmount)
     {
+        if (healAmount <= 0) return;
+
         Health += healAmount;
         if (Health > _maxHealth)
         {
