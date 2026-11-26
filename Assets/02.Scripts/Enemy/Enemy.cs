@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 // 적 스크립트
 public abstract class Enemy : MonoBehaviour
 {
-    [SerializeField] protected float MoveSpeed = 1f;
-    [SerializeField] protected int Damage = 10;
+    // FastEnemy 프리팹에 _moveSpeed, _damage 이름으로 저장된 값을 유지하기 위한 연결
+    [FormerlySerializedAs("_moveSpeed")][SerializeField] protected float MoveSpeed = 1f;
+    [FormerlySerializedAs("_damage")][SerializeField] protected int Damage = 10;
 
     private HealthComponent _health;
     private EnemyVFX _vfx;

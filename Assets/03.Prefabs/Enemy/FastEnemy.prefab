@@ -206,8 +206,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e263d00cf7f92841b06632e7ff728b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FastEnemy
-  _moveSpeed: 3
-  _damage: 5
+  MoveSpeed: 3
+  Damage: 5
 --- !u!114 &3551506599857637341
 MonoBehaviour:
   m_ObjectHideFlags: 0

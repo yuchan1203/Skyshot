@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemyDropHandler : MonoBehaviour
 {
+    // 적별 아이템 드롭 확률(%). 코드 기본값은 10이며, 30% 고정이 아니다.
     [SerializeField] private float _chanceOfItem = 10f;
 
     private HealthComponent _health;

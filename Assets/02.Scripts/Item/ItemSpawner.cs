@@ -1,5 +1,7 @@
 using UnityEngine;
-// 적이 죽으면 30% 확률로 아이템을 소환하는 스크립트 
+// 아이템 스폰을 담당하는 스크립트.
+// 적 사망 시 아이템을 떨어뜨릴지는 EnemyDropHandler가 적별 확률(_chanceOfItem, 코드 기본값 10%)로 판정하고,
+// 이 스크립트는 스폰 테이블에서 선택한 아이템을 실제로 생성한다.
 public class ItemSpawner : MonoBehaviour
 {
     public static ItemSpawner Instance { get; private set; }

@@ -186,8 +186,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemGet
   _getItemPrefab: {fileID: 8771972552311404799, guid: bbf9e36a48d6c5648a13889afab076fd, type: 3}
-  Type: 2
-  Value: 0.01
+  _type: 2
+  _value: 0.01
 --- !u!114 &4426897498097546331
 MonoBehaviour:
   m_ObjectHideFlags: 0

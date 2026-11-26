@@ -45,13 +45,16 @@ public class AudioManager : MonoBehaviour
     }
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        UpdateAndPlayBGM(scene.name);
+        // 씬별 음악 구분 없이 모든 씬에서 같은 기본 BGM을 재생한다.
+        PlayDefaultBgm();
     }
+    // 외부 호출 호환용 진입점. 모든 씬에서 같은 기본 BGM을 재생한다.
     public void UpdateAndPlayBGM()
     {
-        UpdateAndPlayBGM(SceneManager.GetActiveScene().name);
+        PlayDefaultBgm();
     }
-    private void UpdateAndPlayBGM(string sceneName)
+    // 모든 씬에서 같은 BGM(DefaultBgmSound)을 재생한다. 씬별 음악은 지원하지 않는다.
+    private void PlayDefaultBgm()
     {
         if (_bgmSource == null) return;
         AudioClip targetClip = DefaultBgmSound;

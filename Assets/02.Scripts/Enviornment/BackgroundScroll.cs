@@ -8,7 +8,13 @@ public class BackgroundScroll : MonoBehaviour
     private void Awake()
     {
         var renderer = GetComponent<Renderer>();
-        if (renderer == null) return;
+        if (renderer == null)
+        {
+            // Renderer가 없으면 머티리얼을 얻을 수 없으므로 컴포넌트를 끈다.
+            Debug.LogError("[BackgroundScroll] Renderer 컴포넌트를 찾을 수 없습니다. 배경 스크롤을 비활성화합니다.", this);
+            enabled = false;
+            return;
+        }
         _material = renderer.material;
     }
     private void Update()
