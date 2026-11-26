@@ -7,6 +7,9 @@ public class PlayerBoundary : MonoBehaviour
     [SerializeField] private float _maxPositionY;
     [SerializeField] private float _minPositionY;
 
+    // 자동 이동이 화면 끝 순환(wrap) 경계를 넘지 않도록 읽을 수 있게 노출한다.
+    public float WrapBoundaryX => _wrapBoundaryX;
+
     private void Update()
     {
         var pos = transform.position;
